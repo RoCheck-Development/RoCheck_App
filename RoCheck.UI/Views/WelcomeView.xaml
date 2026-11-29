@@ -1,0 +1,121 @@
+<UserControl x:Class="RoCheck.UI.Views.WelcomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="28,20,28,12" MaxWidth="900">
+
+            <!-- Header -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,24">
+                <Border Width="64" Height="64" CornerRadius="14">
+                    <Image Source="pack://application:,,,/RoCheck.UI;component/Assets/Logo.png"
+                           Width="64" Height="64" Stretch="Uniform"
+                           RenderOptions.BitmapScalingMode="HighQuality"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center" Margin="18,0,0,0">
+                    <TextBlock Text="RoCheck" FontSize="26" FontWeight="Bold" Foreground="{StaticResource Foreground}"/>
+                    <TextBlock Text="PC forensics for league checks" FontSize="14" Foreground="{StaticResource AccentColor}" Margin="0,4,0,0"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Admin hint -->
+            <Border x:Name="AdminHintBorder" Background="#1A2332" CornerRadius="8" BorderBrush="#3A4A5C" BorderThickness="1" Padding="16,12" Margin="0,0,0,16">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="For app start/end times, run as Administrator" Foreground="{StaticResource Foreground}" FontSize="14" FontWeight="SemiBold"/>
+                        <TextBlock Text="Right-click → Run as administrator enables SRUM tracking" Foreground="{StaticResource SecondaryForeground}" FontSize="12" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- What it does -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="{StaticResource CardBackground}" CornerRadius="10" BorderBrush="{StaticResource BorderColor}" BorderThickness="1" Padding="22">
+                    <StackPanel>
+                        <TextBlock Text="ACTIVITIES" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Foreground}" Margin="0,0,0,10"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="{StaticResource SecondaryForeground}" FontSize="13" LineHeight="20">
+                            Shows what ran on your PC in a time range you pick. Default is last 24 hours,
+                            but you can check 48 hours, 7 days, or 30 days.
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap" Foreground="{StaticResource SecondaryForeground}" FontSize="13" LineHeight="20" Margin="0,8,0,0">
+                            Reads Windows records like UserAssist, ShimCache, Event Logs,
+                            browser downloads, recycle bin, and recent files.
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Background="{StaticResource CardBackground}" CornerRadius="10" BorderBrush="{StaticResource BorderColor}" BorderThickness="1" Padding="22">
+                    <StackPanel>
+                        <TextBlock Text="PC FILES" FontSize="14" FontWeight="SemiBold" Foreground="{StaticResource Foreground}" Margin="0,0,0,10"/>
+                        <TextBlock TextWrapping="Wrap" Foreground="{StaticResource SecondaryForeground}" FontSize="13" LineHeight="20">
+                            Lists every file and folder on all drives with names, paths, sizes,
+                            and timestamps. Search for specific files or extensions.
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap" Foreground="{StaticResource SecondaryForeground}" FontSize="13" LineHeight="20" Margin="0,8,0,0">
+                            Type in the search box and results appear instantly.
+                            RoCheck never opens or reads file contents.
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- How it works -->
+            <Border Background="{StaticResource CardBackground}" CornerRadius="10" BorderBrush="{StaticResource BorderColor}" BorderThickness="1" Padding="24" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="HOW IT WORKS" FontSize="13" FontWeight="Bold" Foreground="{StaticResource AccentColor}" Margin="0,0,0,10"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <Border Width="26" Height="26" CornerRadius="13" Background="{StaticResource AccentDim}" Margin="0,0,10,0">
+                            <TextBlock Text="1" Foreground="{StaticResource AccentColor}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/>
+                        </Border>
+                        <TextBlock Text="Your league asks you to run a PC check."
+                                   Foreground="{StaticResource Foreground}" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <Border Width="26" Height="26" CornerRadius="13" Background="{StaticResource AccentDim}" Margin="0,0,10,0">
+                            <TextBlock Text="2" Foreground="{StaticResource AccentColor}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/>
+                        </Border>
+                        <TextBlock Text="You run RoCheck on your PC. It works locally."
+                                   Foreground="{StaticResource Foreground}" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                        <Border Width="26" Height="26" CornerRadius="13" Background="{StaticResource AccentDim}" Margin="0,0,10,0">
+                            <TextBlock Text="3" Foreground="{StaticResource AccentColor}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/>
+                        </Border>
+                        <TextBlock Text="You review results with your league reviewer."
+                                   Foreground="{StaticResource Foreground}" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="26" Height="26" CornerRadius="13" Background="{StaticResource AccentDim}" Margin="0,0,10,0">
+                            <TextBlock Text="4" Foreground="{StaticResource AccentColor}" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="13"/>
+                        </Border>
+                        <TextBlock Text="You decide together what it means. RoCheck doesn't judge."
+                                   Foreground="{StaticResource Foreground}" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Privacy -->
+            <Border Background="{StaticResource CardBackground}" CornerRadius="10" BorderBrush="{StaticResource BorderColor}" BorderThickness="1" Padding="24">
+                <StackPanel>
+                    <TextBlock Text="PRIVACY" FontSize="13" FontWeight="Bold" Foreground="{StaticResource AccentColor}" Margin="0,0,0,10"/>
+                    <TextBlock TextWrapping="Wrap" Foreground="{StaticResource SecondaryForeground}" FontSize="13" LineHeight="22">
+                        Everything stays on your PC. Nothing is sent anywhere. RoCheck only looks
+                        at file names, paths, sizes, and timestamps. It never opens your documents,
+                        passwords, or messages.
+                    </TextBlock>
+                    <TextBlock TextWrapping="Wrap" Foreground="{StaticResource SecondaryForeground}" FontSize="13" LineHeight="22" Margin="0,10,0,0">
+                        Windows doesn't record every action, so results depend on available records.
+                        Some entries are hints, not proof. Normal programs show up too.
+                        RoCheck gives you the facts; you decide what they mean.
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

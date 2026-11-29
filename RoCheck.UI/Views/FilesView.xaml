@@ -1,0 +1,27 @@
+<UserControl x:Class="RoCheck.UI.Views.FilesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:RoCheck.UI.Controls">
+    <Grid Margin="28,20,28,12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,14">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="PC FILES" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource Foreground}" VerticalAlignment="Center"/>
+                <Button x:Name="FileScanButton" Content="Scan" Style="{StaticResource PrimaryButton}" Click="FileScanButton_Click" Padding="22,9" FontSize="13" Margin="18,0,0,0"/>
+                <TextBlock x:Name="FileScanStatus" Text="" Foreground="{StaticResource SecondaryForeground}" VerticalAlignment="Center" Margin="18,0,0,0" FontSize="13"/>
+            </StackPanel>
+            <TextBlock Text="Full file-system inventory - names, paths, sizes and timestamps only. No file contents are read."
+                       Foreground="{StaticResource MutedForeground}" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        </Grid>
+
+        <!-- Table -->
+        <Border Grid.Row="1" Background="{StaticResource SecondaryBackground}" CornerRadius="8" BorderBrush="{StaticResource BorderSubtle}" BorderThickness="1">
+            <controls:FileTable x:Name="FilesTable" Margin="0"/>
+        </Border>
+    </Grid>
+</UserControl>

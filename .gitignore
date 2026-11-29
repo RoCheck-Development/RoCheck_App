@@ -1,0 +1,52 @@
+# Build artifacts
+bin/
+obj/
+[Bb]uild/
+[Ll]ogs/
+
+# IDE files
+.vs/
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.log
+*.bak
+*.backup
+
+# RoCheck specific
+publish/
+python-runtime/
+edb.*
+edbres*.jrs
+edbtmp.log
+nul
+*.png
+
+# Secrets
+*.key
+*.pem
+*.pfx
+*.p12
+.env
+.env.*
+
+# Test files
+test-results/
+coverage/
+*.coverage
+*.cover
+
+# NuGet
+*.nupkg
+packages/
